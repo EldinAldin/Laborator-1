@@ -1,0 +1,24 @@
+import random
+
+rows = int(input("Введите количество строк: "))
+cols = int(input("Введите количество столбцов: "))
+
+array = []
+for i in range(rows):
+    row = []
+    for j in range(cols):
+        num = random.randint(-15, 30)
+        row.append(num)
+    array.append(row)
+
+print("Сгенерированный массив: ")
+for row in array:
+    print(row)
+
+nepol = 0
+for row in array:
+    for elem in row:
+        if elem <= 0:
+            nepol += 1
+            
+print(f"Неположительные элементы: {nepol}")
